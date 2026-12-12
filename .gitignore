@@ -1,0 +1,20 @@
+# SAS output and logs
+*.log
+*.lst
+*.html
+*.pdf
+# SAS data and catalogs (data never goes in Git)
+*.sas7bdat
+*.sas7bcat
+*.sas7bndx
+*.sas7bvew
+*.sas7bitm
+# EG backups and local files
+*.egp.bak
+~*
+# OS files
+Thumbs.db
+# Never commit secrets
+*.pem
+*.key
+.env
