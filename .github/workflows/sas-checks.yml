@@ -1,0 +1,19 @@
+name: SAS code checks
+on:
+  pull_request:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List SAS programs in this change
+        run: find . -name "*.sas" -not -path "./.git/*"
+      - name: Block hard-coded passwords
+        run: |
+          if grep -rniE "(password|pwd)[[:space:]]*=" --include=*.sas .; then
+            echo "Hard-coded password found"; exit 1
+          fi
+          echo "No hard-coded passwords found"
